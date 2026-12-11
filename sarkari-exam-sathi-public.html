@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>Sarkari Exam Sathi — Gen Z Govt Exam Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;0,900;1,800;1,900&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070f;--panel:#10101e;--panel2:#151528;--line:#262640;--txt:#f4f4ff;--mut:#a7a7c4;--lime:#c6ff3d;--cyan:#2ee6ff;--pink:#ff4ecd;--vio:#8b5cff;--amber:#ffb52e;--red:#ff5470}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Archivo,"Noto Sans Devanagari",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit;min-height:40px}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 70px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(7,7,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.logo{font-weight:900;font-style:italic;letter-spacing:-.02em;font-size:19px}.logo b{color:var(--lime)}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.langs button{background:var(--panel2);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:800;cursor:pointer;min-height:36px}
+.langs button.on{background:var(--lime);color:#101400;border-color:var(--lime)}
+.hero{padding:38px 0 8px;position:relative}
+.hero .tag{display:inline-block;background:var(--pink);color:#fff;font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;transform:rotate(-2deg)}
+.hero h1{font-size:clamp(38px,8vw,74px);line-height:.98;margin:16px 0 12px;font-weight:900;font-style:italic;letter-spacing:-.03em}
+.hero h1 .n1{color:var(--lime)} .hero h1 .n2{color:var(--cyan)}
+.hero p{color:var(--mut);font-size:17px;line-height:1.55;max-width:640px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 6px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:28px;font-weight:900}.stat span{color:var(--mut);font-size:12.5px;font-weight:700}
+.stat:nth-child(1) b{color:var(--lime)}.stat:nth-child(2) b{color:var(--cyan)}.stat:nth-child(3) b{color:var(--pink)}.stat:nth-child(4) b{color:var(--amber)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 4px}
+.nav a{white-space:nowrap;text-decoration:none;background:var(--panel2);border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-weight:800;font-size:14px}
+.nav a:hover{border-color:var(--lime);color:var(--lime)}
+section{padding-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-h h2{font-size:clamp(26px,5vw,38px);margin:0;font-weight:900;font-style:italic;letter-spacing:-.02em}
+.sec-h .k{color:var(--lime);font-weight:900}
+.sub{color:var(--mut);line-height:1.55;margin:4px 0 16px;max-width:720px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.search{flex:1 1 240px;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;color:var(--txt);padding:12px 16px;font-size:16px;outline:none}
+.search:focus{border-color:var(--lime)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chips button{background:transparent;color:var(--mut);border:1.5px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:800;cursor:pointer}
+.chips button.on{background:var(--cyan);border-color:var(--cyan);color:#00222a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--ac,var(--lime))}
+.card .cat{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--ac,var(--lime))}
+.card h3{margin:0;font-size:22px;font-weight:900;letter-spacing:-.01em}
+.card .body{color:var(--mut);font-size:13.5px;font-weight:700}
+.card p{margin:0;color:#cfcfe6;font-size:14.5px;line-height:1.5}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.meta span{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700;color:var(--mut)}
+.nodate{font-size:12.5px;color:var(--amber);font-weight:700;line-height:1.45}
+.card .row{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.btn{border:none;border-radius:12px;padding:11px 15px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.btn-lime{background:var(--lime);color:#101400}.btn-ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.btn-pink{background:var(--pink);color:#fff}.btn-cyan{background:var(--cyan);color:#00222a}
+.follow.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+.empty{border:1.5px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--mut);font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .full{grid-column:1/-1}
+label{font-size:12.5px;font-weight:900;color:var(--mut);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.inp,select.inp{width:100%;background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;color:var(--txt);padding:11px 13px;font-size:16px;outline:none;color-scheme:dark}
+.inp:focus{border-color:var(--cyan)}
+.dl-list{display:grid;gap:12px;margin-top:16px}
+.dl{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.dl .info{flex:1 1 200px}.dl h4{margin:0 0 3px;font-size:18px}.dl .when{color:var(--mut);font-size:13.5px;font-weight:700}
+.count{display:flex;gap:6px}
+.count div{background:#0a0a18;border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center;min-width:56px}
+.count b{display:block;font-size:21px;color:var(--lime);font-variant-numeric:tabular-nums}.count span{font-size:10.5px;color:var(--mut);font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+.count.past b{color:var(--red)}
+.iconbtn{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:8px 12px;font-weight:900;cursor:pointer}
+.streak-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.flame{font-size:54px;line-height:1}
+.bigstreak{font-size:44px;font-weight:900}.bigstreak b{color:var(--amber)}
+.week{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.day{width:42px;height:52px;border-radius:12px;border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:var(--mut);gap:2px}
+.day i{font-style:normal;font-size:16px}
+.day.done{background:var(--amber);border-color:var(--amber);color:#2a1800}
+.day.today{outline:2px solid var(--cyan);outline-offset:2px}
+.quiz-subs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.quiz-subs button{background:var(--panel);color:var(--txt);border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;font-weight:900;cursor:pointer;font-size:16px}
+.quiz-subs button.on{border-color:var(--pink);background:#2a0f22;color:#ffb9e6}
+.qprog{height:10px;background:var(--panel2);border-radius:999px;overflow:hidden;margin:12px 0 18px}
+.qprog i{display:block;height:100%;background:var(--pink);width:0;transition:width .3s}
+.qtext{font-size:20px;font-weight:800;line-height:1.45;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;background:var(--panel2);border:1.5px solid var(--line);color:var(--txt);border-radius:14px;padding:14px 16px;font-weight:700;cursor:pointer;font-size:16px}
+.opts button:hover{border-color:var(--cyan)}
+.opts button.right{background:#173a05;border-color:var(--lime);color:#eaffc4}
+.opts button.wrong{background:#3a0a16;border-color:var(--red);color:#ffd3db}
+.explain{background:#0d1b2e;border:1px solid #1d3a5c;border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.55;color:#cfe9ff}
+.score-big{font-size:56px;font-weight:900;color:var(--lime)}
+.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.reel{border-radius:24px;padding:22px;min-height:340px;display:flex;flex-direction:column;position:relative;overflow:hidden;color:#0b0b14}
+.reel .sec{font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.85);color:#fff;align-self:flex-start;padding:6px 11px;border-radius:999px}
+.reel h3{font-size:27px;line-height:1.12;margin:16px 0 10px;font-weight:900;letter-spacing:-.02em}
+.reel p{font-size:16px;line-height:1.55;font-weight:600;margin:0}
+.reel .foot{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center}
+.reel .num{font-weight:900;opacity:.55}
+.like{background:rgba(0,0,0,.85);color:#fff;border:none;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer}
+.like.on{background:#fff;color:#e6007e}
+.privacy{margin-top:44px;background:#0d1a05;border:1.5px solid #2c4d0d;border-radius:20px;padding:20px;line-height:1.6}
+.privacy h3{margin:0 0 8px;color:var(--lime)}
+.privacy p{margin:6px 0;color:#d8ecc0;font-size:14.5px}
+footer{color:var(--mut);font-size:13px;line-height:1.6;padding:26px 0 0;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--lime);color:#101400;font-weight:900;padding:13px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.form{grid-template-columns:1fr}.streak-wrap{grid-template-columns:1fr}.count div{min-width:50px;padding:7px 6px}.reel{min-height:300px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="logo">Sarkari Exam <b>Sathi</b> ⚡</div>
+  <nav class="langs" id="langs" aria-label="Language">
+    <button data-lang="en">English</button><button data-lang="hi">हिन्दी</button><button data-lang="hinglish">Hinglish</button><button data-lang="mr">मराठी</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="tag" data-i="tag"></span>
+    <h1><span data-i="h1a"></span> <span class="n1" data-i="h1b"></span><br><span class="n2" data-i="h1c"></span></h1>
+    <p data-i="heroP"></p>
+    <div class="stats">
+      <div class="stat"><b>16</b><span data-i="stExams"></span></div>
+      <div class="stat"><b id="stFollow">0</b><span data-i="stFollow"></span></div>
+      <div class="stat"><b id="stStreak">0 🔥</b><span data-i="stStreak"></span></div>
+      <div class="stat"><b id="stQuiz">—</b><span data-i="stQuiz"></span></div>
+    </div>
+    <nav class="nav">
+      <a href="#exams" data-i="navExams"></a><a href="#deadlines" data-i="navDl"></a><a href="#streak" data-i="navStreak"></a><a href="#quiz" data-i="navQuiz"></a><a href="#tips" data-i="navTips"></a>
+    </nav>
+  </div>
+
+  <section id="exams">
+    <div class="sec-h"><span class="k">01</span><h2 data-i="examsH"></h2></div>
+    <p class="sub" data-i="examsSub"></p>
+    <div class="tools"><input class="search" id="search" type="search" autocomplete="off"></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="examGrid"></div>
+    <div class="empty" id="examEmpty" hidden></div>
+  </section>
+
+  <section id="deadlines">
+    <div class="sec-h"><span class="k">02</span><h2 data-i="dlH"></h2></div>
+    <p class="sub" data-i="dlSub"></p>
+    <div class="panel">
+      <form class="form" id="dlForm">
+        <div><label for="dlExam" data-i="dlExam"></label><select class="inp" id="dlExam"></select></div>
+        <div><label for="dlDate" data-i="dlDate"></label><input class="inp" id="dlDate" type="datetime-local" required></div>
+        <div class="full"><label for="dlTitle" data-i="dlTitle"></label><input class="inp" id="dlTitle" maxlength="80" autocomplete="off"></div>
+        <div class="full"><button class="btn btn-cyan" type="submit" data-i="dlAdd"></button></div>
+      </form>
+      <div class="dl-list" id="dlList"></div>
+    </div>
+  </section>
+
+  <section id="streak">
+    <div class="sec-h"><span class="k">03</span><h2 data-i="streakH"></h2></div>
+    <p class="sub" data-i="streakSub"></p>
+    <div class="streak-wrap">
+      <div class="panel">
+        <div class="flame">🔥</div>
+        <div class="bigstreak"><b id="curStreak">0</b> <span data-i="daysWord"></span></div>
+        <div style="color:var(--mut);font-weight:700" id="streakMsg"></div>
+        <div class="week" id="week"></div>
+        <button class="btn btn-pink" id="checkin"></button>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 10px" data-i="streakHowH"></h3>
+        <p style="color:var(--mut);line-height:1.65;margin:0" data-i="streakHow"></p>
+        <p style="margin:16px 0 0;font-weight:800"><span data-i="totalDays"></span>: <span id="totalDays" style="color:var(--cyan)">0</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="sec-h"><span class="k">04</span><h2 data-i="quizH"></h2></div>
+    <p class="sub" data-i="quizSub"></p>
+    <div class="quiz-subs" id="quizSubs"></div>
+    <div class="panel" id="quizBox"></div>
+  </section>
+
+  <section id="tips">
+    <div class="sec-h"><span class="k">05</span><h2 data-i="tipsH"></h2></div>
+    <p class="sub" data-i="tipsSub"></p>
+    <div class="reels" id="reels"></div>
+  </section>
+
+  <div class="privacy">
+    <h3 data-i="privH"></h3>
+    <p>🇬🇧 All your data — saved exams, streak, quiz scores and deadlines — is stored only in your own browser (localStorage). Nothing is sent to any server.</p>
+    <p>🇮🇳 आपका सारा डेटा — सेव किए गए एग्ज़ाम, स्ट्रीक, क्विज़ स्कोर और डेडलाइन — सिर्फ़ आपके अपने ब्राउज़र (localStorage) में रहता है। कोई सर्वर पर कुछ नहीं जाता।</p>
+    <p>💬 Tumhara saara data — saved exams, streak, quiz scores aur deadlines — sirf tumhare apne browser (localStorage) mein rehta hai. Koi server pe kuch nahi jaata.</p>
+    <p>🟠 तुमचा सर्व डेटा — सेव केलेले एग्झाम, स्ट्रीक, क्विझ स्कोअर आणि डेडलाइन — फक्त तुमच्या स्वतःच्या ब्राउझरमध्ये (localStorage) राहतो. कोणत्याही सर्व्हरवर काहीही जात नाही.</p>
+    <p data-i="priv2"></p>
+  </div>
+  <footer data-i="foot"></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var LS="sarkariExamSathiPublic_v1";
+var state={lang:"en",follows:[],deadlines:[],streak:[],quizBest:{},likes:[]};
+try{var raw=localStorage.getItem(LS);if(raw){var p=JSON.parse(raw);for(var k in state)if(p[k]!==undefined)state[k]=p[k];}}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function $(id){return document.getElementById(id);}
+
+var I={
+en:{tag:"No fake dates. Only official links.",h1a:"Your govt exam,",h1b:"your grind,",h1c:"your glow-up.",heroP:"16 real Indian government exams in one neon hub — search, follow, set your own countdowns, keep the study streak alive and smash 5-question mock quizzes. Dates? We never invent them — always check the official notification.",stExams:"real exams",stFollow:"exams you follow",stStreak:"day study streak",stQuiz:"best quiz score",navExams:"🎯 Exams",navDl:"⏳ My Deadlines",navStreak:"🔥 Streak",navQuiz:"🧠 Mock Quiz",navTips:"📱 60-sec Tips",
+examsH:"Find your exam",examsSub:"Search by name or filter by family. Every card links only to the verified official portal of that exam body.",searchPh:"Search UPSC, SSC, Railway, Bank…",all:"All",followedOnly:"★ Following",
+follow:"☆ Follow",following:"★ Following",official:"Official portal ↗",setDl:"⏳ Set deadline",noDate:"📅 Date not verified here — check the official notification for the latest dates.",elig:"Eligibility (general)",noExam:"No exam matched. Try another search or filter.",
+dlH:"My deadlines & countdowns",dlSub:"Add your own exam / form / admit-card dates from the official notification and watch the live countdown. We don't pre-fill any date for you.",dlExam:"Exam",dlDate:"Date & time",dlTitle:"Your note (e.g. Form last date)",dlTitlePh:"e.g. SSC CGL form last date",dlAdd:"+ Add countdown",dlEmpty:"No countdowns yet. Add your first deadline above — it stays in your browser.",days:"days",hrs:"hrs",min:"min",sec:"sec",passed:"Passed",del:"Delete",dlAdded:"Countdown added ⏳",dlPast:"That date is in the past — pick a future date.",custom:"Custom / Other",
+streakH:"Study streak",streakSub:"Small daily reps beat weekend marathons. Check in every day you study — even 25 minutes counts.",daysWord:"day streak",checkin:"✅ I studied today",checked:"✅ Done for today — see you tomorrow!",streakHowH:"How it works",streakHow:"Tap the check-in on every study day. Miss a day and the current streak resets, but your total study days stay forever. Your streak lives only in this browser.",totalDays:"Total study days",streak0:"Start today. Day 1 is the hardest.",streakOn:"Keep it burning. Don't break the chain!",streakDone:"Today is locked in. 🔥",
+quizH:"Mock quiz arena",quizSub:"5 questions per subject, scored instantly in your browser with explanations. Your best score is saved on this device.",qOf:"Question",of:"of",next:"Next →",finish:"See result 🏁",score:"You scored",again:"↻ Play again",best:"Best",correct:"Correct! 🎉",wrongT:"Not quite.",quizDoneMsg:["Keep grinding — every topper started here.","Solid base. One more round?","Strong! You're exam-ready material.","Beast mode. Almost perfect!","PERFECT SCORE. Topper energy! 🏆"],
+tipsH:"60-second tips feed",tipsSub:"Reels-style study hacks — one idea per card, under a minute each. Like the ones you'll actually use.",like:"♥ Like",liked:"♥ Liked",sec60:"60-sec tip",
+privH:"🔒 Your data stays with you",priv2:"We never ask for Aadhaar, PAN or bank details. If any site asks for those to 'fill your form', it's a scam — apply only on the official portal.",
+foot:"Sarkari Exam Sathi is an independent study helper, not a government website and not affiliated with UPSC, SSC, RRB, IBPS, SBI, MPSC, UPPSC or CBSE. Always confirm dates, eligibility and fees on the official portal before applying.",
+cat:{upsc:"UPSC & Defence",ssc:"SSC",railway:"Railway",banking:"Banking",state:"State PSC",teaching:"Teaching"}},
+hi:{tag:"कोई फेक डेट नहीं। सिर्फ़ ऑफिशियल लिंक।",h1a:"आपका सरकारी एग्ज़ाम,",h1b:"आपकी मेहनत,",h1c:"आपकी कामयाबी।",heroP:"16 असली भारतीय सरकारी एग्ज़ाम एक ही हब में — सर्च करें, फॉलो करें, अपना काउंटडाउन लगाएँ, स्टडी स्ट्रीक बनाए रखें और 5 सवालों के मॉक क्विज़ खेलें। डेट हम कभी नहीं बनाते — हमेशा ऑफिशियल नोटिफिकेशन देखें।",stExams:"असली एग्ज़ाम",stFollow:"फॉलो किए एग्ज़ाम",stStreak:"दिन की स्टडी स्ट्रीक",stQuiz:"बेस्ट क्विज़ स्कोर",navExams:"🎯 एग्ज़ाम",navDl:"⏳ मेरी डेडलाइन",navStreak:"🔥 स्ट्रीक",navQuiz:"🧠 मॉक क्विज़",navTips:"📱 60-सेकंड टिप्स",
+examsH:"अपना एग्ज़ाम खोजें",examsSub:"नाम से सर्च करें या कैटेगरी से फ़िल्टर करें। हर कार्ड सिर्फ़ उस एग्ज़ाम बॉडी के वेरिफ़ाइड ऑफिशियल पोर्टल से लिंक है।",searchPh:"UPSC, SSC, रेलवे, बैंक सर्च करें…",all:"सभी",followedOnly:"★ फॉलो किए",
+follow:"☆ फॉलो करें",following:"★ फॉलो किया",official:"ऑफिशियल पोर्टल ↗",setDl:"⏳ डेडलाइन लगाएँ",noDate:"📅 यहाँ डेट वेरिफ़ाइड नहीं है — ताज़ा डेट के लिए ऑफिशियल नोटिफिकेशन देखें।",elig:"योग्यता (सामान्य)",noExam:"कोई एग्ज़ाम नहीं मिला। दूसरा सर्च या फ़िल्टर आज़माएँ।",
+dlH:"मेरी डेडलाइन और काउंटडाउन",dlSub:"ऑफिशियल नोटिफिकेशन से अपनी एग्ज़ाम / फ़ॉर्म / एडमिट कार्ड की डेट जोड़ें और लाइव काउंटडाउन देखें। हम कोई डेट पहले से नहीं भरते।",dlExam:"एग्ज़ाम",dlDate:"डेट और समय",dlTitle:"आपका नोट (जैसे फ़ॉर्म की आखिरी डेट)",dlTitlePh:"जैसे SSC CGL फ़ॉर्म आखिरी डेट",dlAdd:"+ काउंटडाउन जोड़ें",dlEmpty:"अभी कोई काउंटडाउन नहीं। ऊपर अपनी पहली डेडलाइन जोड़ें — यह आपके ब्राउज़र में रहेगी।",days:"दिन",hrs:"घंटे",min:"मिनट",sec:"सेकंड",passed:"बीत गया",del:"हटाएँ",dlAdded:"काउंटडाउन जुड़ गया ⏳",dlPast:"यह डेट बीत चुकी है — आगे की डेट चुनें।",custom:"अन्य / कस्टम",
+streakH:"स्टडी स्ट्रीक",streakSub:"रोज़ की छोटी मेहनत वीकेंड मैराथन से बेहतर है। जिस दिन पढ़ो, चेक-इन करो — 25 मिनट भी चलेगा।",daysWord:"दिन की स्ट्रीक",checkin:"✅ आज पढ़ाई की",checked:"✅ आज हो गया — कल मिलते हैं!",streakHowH:"यह कैसे काम करता है",streakHow:"हर पढ़ाई वाले दिन चेक-इन दबाएँ। एक दिन छूटा तो मौजूदा स्ट्रीक रीसेट होगी, पर कुल पढ़ाई के दिन हमेशा रहेंगे। स्ट्रीक सिर्फ़ इस ब्राउज़र में रहती है।",totalDays:"कुल पढ़ाई के दिन",streak0:"आज से शुरू करें। पहला दिन सबसे कठिन होता है।",streakOn:"आग जलती रहे। चेन मत तोड़ो!",streakDone:"आज लॉक हो गया। 🔥",
+quizH:"मॉक क्विज़ एरीना",quizSub:"हर विषय में 5 सवाल, ब्राउज़र में तुरंत स्कोर और समझाइश के साथ। बेस्ट स्कोर इस डिवाइस पर सेव रहता है।",qOf:"सवाल",of:"में से",next:"अगला →",finish:"रिज़ल्ट देखें 🏁",score:"आपका स्कोर",again:"↻ फिर खेलें",best:"बेस्ट",correct:"सही! 🎉",wrongT:"थोड़ा गलत।",quizDoneMsg:["मेहनत जारी रखो — हर टॉपर यहीं से शुरू हुआ।","अच्छी नींव है। एक राउंड और?","मज़बूत! आप एग्ज़ाम के लिए तैयार हैं।","बीस्ट मोड। लगभग परफ़ेक्ट!","परफ़ेक्ट स्कोर। टॉपर एनर्जी! 🏆"],
+tipsH:"60-सेकंड टिप्स फ़ीड",tipsSub:"रील्स-स्टाइल स्टडी हैक्स — हर कार्ड में एक आइडिया, एक मिनट से कम में। जो सच में इस्तेमाल करोगे, उसे लाइक करो।",like:"♥ लाइक",liked:"♥ लाइक किया",sec60:"60-सेकंड टिप",
+privH:"🔒 आपका डेटा आपके पास रहता है",priv2:"हम कभी आधार, PAN या बैंक डिटेल नहीं माँगते। अगर कोई साइट 'फ़ॉर्म भरने' के लिए ये माँगे तो वह स्कैम है — सिर्फ़ ऑफिशियल पोर्टल पर आवेदन करें।",
+foot:"Sarkari Exam Sathi एक स्वतंत्र स्टडी हेल्पर है, सरकारी वेबसाइट नहीं है और UPSC, SSC, RRB, IBPS, SBI, MPSC, UPPSC या CBSE से जुड़ा नहीं है। आवेदन से पहले डेट, योग्यता और फ़ीस हमेशा ऑफिशियल पोर्टल पर जाँचें।",
+cat:{upsc:"UPSC और रक्षा",ssc:"SSC",railway:"रेलवे",banking:"बैंकिंग",state:"राज्य PSC",teaching:"शिक्षण"}},
+hinglish:{tag:"No fake dates. Sirf official links.",h1a:"Tumhara sarkari exam,",h1b:"tumhari grind,",h1c:"tumhara glow-up.",heroP:"16 real Indian govt exams ek hi neon hub mein — search karo, follow karo, apna countdown lagao, study streak zinda rakho aur 5-question mock quiz smash karo. Dates hum kabhi invent nahi karte — hamesha official notification check karo.",stExams:"real exams",stFollow:"follow kiye exams",stStreak:"din ki study streak",stQuiz:"best quiz score",navExams:"🎯 Exams",navDl:"⏳ Meri Deadlines",navStreak:"🔥 Streak",navQuiz:"🧠 Mock Quiz",navTips:"📱 60-sec Tips",
+examsH:"Apna exam dhundho",examsSub:"Naam se search karo ya category filter lagao. Har card sirf us exam body ke verified official portal se linked hai.",searchPh:"UPSC, SSC, Railway, Bank search karo…",all:"Sab",followedOnly:"★ Following",
+follow:"☆ Follow karo",following:"★ Following",official:"Official portal ↗",setDl:"⏳ Deadline lagao",noDate:"📅 Date yahan verified nahi hai — latest date ke liye official notification check karo.",elig:"Eligibility (general)",noExam:"Koi exam nahi mila. Dusra search ya filter try karo.",
+dlH:"Meri deadlines & countdowns",dlSub:"Official notification se apni exam / form / admit-card date add karo aur live countdown dekho. Hum koi date pehle se nahi bharte.",dlExam:"Exam",dlDate:"Date & time",dlTitle:"Tumhara note (jaise form last date)",dlTitlePh:"jaise SSC CGL form last date",dlAdd:"+ Countdown add karo",dlEmpty:"Abhi koi countdown nahi. Upar apni pehli deadline add karo — browser mein hi rahegi.",days:"din",hrs:"ghante",min:"min",sec:"sec",passed:"Beet gaya",del:"Delete",dlAdded:"Countdown add ho gaya ⏳",dlPast:"Ye date beet chuki hai — aage ki date chuno.",custom:"Custom / Other",
+streakH:"Study streak",streakSub:"Roz ki chhoti reps weekend marathon se better hain. Jis din padho, check-in karo — 25 minute bhi chalega.",daysWord:"din ki streak",checkin:"✅ Aaj padhai ki",checked:"✅ Aaj ho gaya — kal milte hain!",streakHowH:"Ye kaise kaam karta hai",streakHow:"Har study day pe check-in dabao. Ek din miss hua to current streak reset hogi, par total study days hamesha rahenge. Streak sirf is browser mein rehti hai.",totalDays:"Total study days",streak0:"Aaj se start karo. Day 1 sabse hard hota hai.",streakOn:"Aag jalti rahe. Chain mat todo!",streakDone:"Aaj lock ho gaya. 🔥",
+quizH:"Mock quiz arena",quizSub:"Har subject mein 5 questions, browser mein instant score aur explanation ke saath. Best score is device pe save rehta hai.",qOf:"Question",of:"of",next:"Next →",finish:"Result dekho 🏁",score:"Tumhara score",again:"↻ Phir khelo",best:"Best",correct:"Sahi! 🎉",wrongT:"Thoda galat.",quizDoneMsg:["Grind jaari rakho — har topper yahin se start hua.","Solid base hai. Ek round aur?","Strong! Tum exam-ready ho.","Beast mode. Almost perfect!","PERFECT SCORE. Topper energy! 🏆"],
+tipsH:"60-second tips feed",tipsSub:"Reels-style study hacks — ek card, ek idea, ek minute se kam. Jo sach mein use karoge, use like karo.",like:"♥ Like",liked:"♥ Liked",sec60:"60-sec tip",
+privH:"🔒 Tumhara data tumhare paas rehta hai",priv2:"Hum kabhi Aadhaar, PAN ya bank details nahi maangte. Agar koi site 'form bharne' ke liye ye maange to wo scam hai — sirf official portal pe apply karo.",
+foot:"Sarkari Exam Sathi ek independent study helper hai, government website nahi hai aur UPSC, SSC, RRB, IBPS, SBI, MPSC, UPPSC ya CBSE se affiliated nahi hai. Apply karne se pehle dates, eligibility aur fees hamesha official portal pe confirm karo.",
+cat:{upsc:"UPSC & Defence",ssc:"SSC",railway:"Railway",banking:"Banking",state:"State PSC",teaching:"Teaching"}},
+mr:{tag:"खोट्या तारखा नाहीत. फक्त अधिकृत लिंक.",h1a:"तुमचा सरकारी एग्झाम,",h1b:"तुमची मेहनत,",h1c:"तुमचं यश.",heroP:"16 खरे भारतीय सरकारी एग्झाम एकाच हबमध्ये — शोधा, फॉलो करा, स्वतःचा काउंटडाउन लावा, स्टडी स्ट्रीक टिकवा आणि 5 प्रश्नांच्या मॉक क्विझ खेळा. तारखा आम्ही कधीही बनवत नाही — नेहमी अधिकृत नोटिफिकेशन पहा.",stExams:"खरे एग्झाम",stFollow:"फॉलो केलेले एग्झाम",stStreak:"दिवसांची स्टडी स्ट्रीक",stQuiz:"सर्वोत्तम क्विझ स्कोअर",navExams:"🎯 एग्झाम",navDl:"⏳ माझ्या डेडलाइन",navStreak:"🔥 स्ट्रीक",navQuiz:"🧠 मॉक क्विझ",navTips:"📱 60-सेकंद टिप्स",
+examsH:"तुमचा एग्झाम शोधा",examsSub:"नावाने शोधा किंवा कॅटेगरीने फिल्टर करा. प्रत्येक कार्ड फक्त त्या एग्झाम संस्थेच्या सत्यापित अधिकृत पोर्टलशी लिंक आहे.",searchPh:"UPSC, SSC, रेल्वे, बँक शोधा…",all:"सर्व",followedOnly:"★ फॉलो केलेले",
+follow:"☆ फॉलो करा",following:"★ फॉलो केले",official:"अधिकृत पोर्टल ↗",setDl:"⏳ डेडलाइन लावा",noDate:"📅 इथे तारीख सत्यापित नाही — नवीन तारखेसाठी अधिकृत नोटिफिकेशन पहा.",elig:"पात्रता (सामान्य)",noExam:"कोणताही एग्झाम सापडला नाही. दुसरा शोध किंवा फिल्टर वापरून पहा.",
+dlH:"माझ्या डेडलाइन आणि काउंटडाउन",dlSub:"अधिकृत नोटिफिकेशनमधून तुमची एग्झाम / फॉर्म / हॉल तिकीट तारीख जोडा आणि लाइव्ह काउंटडाउन पहा. आम्ही कोणतीही तारीख आधी भरत नाही.",dlExam:"एग्झाम",dlDate:"तारीख आणि वेळ",dlTitle:"तुमची नोंद (उदा. फॉर्मची शेवटची तारीख)",dlTitlePh:"उदा. SSC CGL फॉर्म शेवटची तारीख",dlAdd:"+ काउंटडाउन जोडा",dlEmpty:"अजून काउंटडाउन नाही. वर तुमची पहिली डेडलाइन जोडा — ती तुमच्या ब्राउझरमध्ये राहील.",days:"दिवस",hrs:"तास",min:"मिनिटे",sec:"सेकंद",passed:"झाले",del:"काढा",dlAdded:"काउंटडाउन जोडला ⏳",dlPast:"ही तारीख होऊन गेली आहे — पुढची तारीख निवडा.",custom:"इतर / कस्टम",
+streakH:"स्टडी स्ट्रीक",streakSub:"रोजची छोटी मेहनत वीकेंड मॅरेथॉनपेक्षा चांगली. ज्या दिवशी अभ्यास कराल, चेक-इन करा — 25 मिनिटेही चालतील.",daysWord:"दिवसांची स्ट्रीक",checkin:"✅ आज अभ्यास केला",checked:"✅ आज झाले — उद्या भेटू!",streakHowH:"हे कसे काम करते",streakHow:"प्रत्येक अभ्यासाच्या दिवशी चेक-इन दाबा. एक दिवस चुकला तर सध्याची स्ट्रीक रीसेट होईल, पण एकूण अभ्यासाचे दिवस कायम राहतील. स्ट्रीक फक्त या ब्राउझरमध्ये राहते.",totalDays:"एकूण अभ्यासाचे दिवस",streak0:"आजपासून सुरुवात करा. पहिला दिवस सर्वात कठीण असतो.",streakOn:"आग पेटती राहू द्या. साखळी तोडू नका!",streakDone:"आज लॉक झाले. 🔥",
+quizH:"मॉक क्विझ एरिना",quizSub:"प्रत्येक विषयात 5 प्रश्न, ब्राउझरमध्ये त्वरित स्कोअर आणि स्पष्टीकरणासह. सर्वोत्तम स्कोअर या डिव्हाइसवर सेव राहतो.",qOf:"प्रश्न",of:"पैकी",next:"पुढचा →",finish:"निकाल पहा 🏁",score:"तुमचा स्कोअर",again:"↻ पुन्हा खेळा",best:"सर्वोत्तम",correct:"बरोबर! 🎉",wrongT:"थोडे चुकले.",quizDoneMsg:["मेहनत सुरू ठेवा — प्रत्येक टॉपर इथूनच सुरू झाला.","चांगला पाया आहे. आणखी एक राउंड?","मजबूत! तुम्ही एग्झामसाठी तयार आहात.","बीस्ट मोड. जवळजवळ परफेक्ट!","परफेक्ट स्कोअर. टॉपर एनर्जी! 🏆"],
+tipsH:"60-सेकंद टिप्स फीड",tipsSub:"रील्स-स्टाइल अभ्यासाच्या युक्त्या — एक कार्ड, एक कल्पना, एका मिनिटापेक्षा कमी. ज्या खरंच वापराल त्यांना लाइक करा.",like:"♥ लाइक",liked:"♥ लाइक केले",sec60:"60-सेकंद टिप",
+privH:"🔒 तुमचा डेटा तुमच्याकडेच राहतो",priv2:"आम्ही कधीही आधार, PAN किंवा बँक तपशील मागत नाही. एखादी साइट 'फॉर्म भरण्यासाठी' हे मागत असेल तर तो घोटाळा आहे — फक्त अधिकृत पोर्टलवर अर्ज करा.",
+foot:"Sarkari Exam Sathi हा स्वतंत्र अभ्यास सहाय्यक आहे, सरकारी वेबसाइट नाही आणि UPSC, SSC, RRB, IBPS, SBI, MPSC, UPPSC किंवा CBSE शी संलग्न नाही. अर्ज करण्यापूर्वी तारखा, पात्रता आणि फी नेहमी अधिकृत पोर्टलवर तपासा.",
+cat:{upsc:"UPSC आणि संरक्षण",ssc:"SSC",railway:"रेल्वे",banking:"बँकिंग",state:"राज्य PSC",teaching:"अध्यापन"}}
+};
+function t(){return I[state.lang]||I.en;}
+
+var EXAMS=[
+{id:"upsc-cse",name:"UPSC CSE",full:"Civil Services Examination",body:"Union Public Service Commission",cat:"upsc",ac:"#c6ff3d",elig:"Graduate",stages:"Prelims → Mains → Interview",desc:"IAS, IPS, IFS & Group A services — India's most prestigious exam. NCERTs + current affairs are your best friends.",url:"https://upsc.gov.in/"},
+{id:"nda",name:"NDA",full:"National Defence Academy & NA",body:"UPSC",cat:"upsc",ac:"#2ee6ff",elig:"12th pass",stages:"Written → SSB Interview",desc:"Officer entry into Army, Navy & Air Force right after Class 12. Maths + GAT, then the famous SSB.",url:"https://upsc.gov.in/"},
+{id:"cds",name:"CDS",full:"Combined Defence Services",body:"UPSC",cat:"upsc",ac:"#2ee6ff",elig:"Graduate",stages:"Written → SSB Interview",desc:"Graduate officer entry to IMA, OTA, Naval & Air Force academies. English, GK and Maths papers.",url:"https://upsc.gov.in/"},
+{id:"ssc-cgl",name:"SSC CGL",full:"Combined Graduate Level",body:"Staff Selection Commission",cat:"ssc",ac:"#ff4ecd",elig:"Graduate",stages:"Tier-I → Tier-II (CBT)",desc:"Inspector, ASO, Auditor & more in central ministries. Speed in Maths + Reasoning decides ranks.",url:"https://ssc.gov.in/"},
+{id:"ssc-chsl",name:"SSC CHSL",full:"Combined Higher Secondary Level",body:"Staff Selection Commission",cat:"ssc",ac:"#ff4ecd",elig:"12th pass",stages:"Tier-I → Tier-II (CBT)",desc:"LDC, JSA, Postal Assistant posts after Class 12. Typing speed matters in Tier-II.",url:"https://ssc.gov.in/"},
+{id:"ssc-mts",name:"SSC MTS",full:"Multi-Tasking Staff & Havaldar",body:"Staff Selection Commission",cat:"ssc",ac:"#ff4ecd",elig:"10th pass",stages:"CBT (2 sessions)",desc:"Group C posts across central government offices. A solid first govt job after Class 10.",url:"https://ssc.gov.in/"},
+{id:"ssc-gd",name:"SSC GD",full:"GD Constable (CAPFs)",body:"Staff Selection Commission",cat:"ssc",ac:"#ff4ecd",elig:"10th pass",stages:"CBT → PET/PST → Medical",desc:"Constable in BSF, CISF, CRPF, ITBP, SSB & Assam Rifles. Fitness + basic CBT both count.",url:"https://ssc.gov.in/"},
+{id:"rrb-ntpc",name:"RRB NTPC",full:"Non-Technical Popular Categories",body:"Railway Recruitment Boards",cat:"railway",ac:"#ffb52e",elig:"12th / Graduate posts",stages:"CBT-1 → CBT-2 → Skill/Aptitude",desc:"Station Master, Goods Train Manager, Clerk & more in Indian Railways — lakhs of aspirants, one dream.",url:"https://www.rrbapply.gov.in/"},
+{id:"rrb-groupd",name:"RRB Group D",full:"Level-1 Posts",body:"Railway Recruitment Boards / Cells",cat:"railway",ac:"#ffb52e",elig:"10th pass / ITI",stages:"CBT → PET → Medical",desc:"Track Maintainer, Helper, Pointsman — the backbone of Indian Railways. Physical test included.",url:"https://www.rrbapply.gov.in/"},
+{id:"rrb-alp",name:"RRB ALP",full:"Assistant Loco Pilot",body:"Railway Recruitment Boards",cat:"railway",ac:"#ffb52e",elig:"10th + ITI / Diploma",stages:"CBT-1 → CBT-2 → CBAT",desc:"Drive India's trains. Technical trade knowledge + aptitude test + strict A-1 medical standards.",url:"https://www.rrbapply.gov.in/"},
+{id:"ibps-po",name:"IBPS PO",full:"Probationary Officer / MT",body:"Institute of Banking Personnel Selection",cat:"banking",ac:"#8b5cff",elig:"Graduate",stages:"Prelims → Mains → Interview",desc:"Officer entry into public sector banks through one common exam. Puzzles & DI are the boss level.",url:"https://www.ibps.in/"},
+{id:"ibps-clerk",name:"IBPS Clerk",full:"Customer Service Associate",body:"Institute of Banking Personnel Selection",cat:"banking",ac:"#8b5cff",elig:"Graduate",stages:"Prelims → Mains",desc:"Clerical posts in public sector banks, state-wise vacancies. Speed + accuracy = selection.",url:"https://www.ibps.in/"},
+{id:"sbi-po",name:"SBI PO",full:"Probationary Officer",body:"State Bank of India",cat:"banking",ac:"#8b5cff",elig:"Graduate",stages:"Prelims → Mains → GE/Interview",desc:"Officer in India's largest bank. Among the highest-paid entry-level govt banking roles.",url:"https://sbi.co.in/careers"},
+{id:"mpsc",name:"MPSC",full:"Maharashtra Rajyaseva",body:"Maharashtra Public Service Commission",cat:"state",ac:"#2ee6ff",elig:"Graduate",stages:"Prelims → Mains → Interview",desc:"Deputy Collector, DySP & Maharashtra state services. Marathi + Maharashtra GK carry real weight.",url:"https://mpsc.gov.in/"},
+{id:"uppsc",name:"UPPSC",full:"UP PCS Examination",body:"Uttar Pradesh Public Service Commission",cat:"state",ac:"#2ee6ff",elig:"Graduate",stages:"Prelims → Mains → Interview",desc:"SDM, DSP & UP state services. UP-specific GK and Hindi essay paper are game-changers.",url:"https://uppsc.up.nic.in/"},
+{id:"ctet",name:"CTET",full:"Central Teacher Eligibility Test",body:"CBSE",cat:"teaching",ac:"#c6ff3d",elig:"12th/Graduate + teacher training*",stages:"Paper-I / Paper-II (CBT)",desc:"Eligibility to teach Classes 1–8 in central schools. Child pedagogy is the highest-scoring section.",url:"https://ctet.nic.in/"}
+];
+
+var QUIZ={
+gk:{label:"🌍 GK",qs:[
+{q:"The Constitution of India was adopted on —",o:["15 August 1947","26 November 1949","26 January 1950","2 October 1950"],a:1,x:"Adopted 26 Nov 1949 (Constitution Day); it came into force on 26 Jan 1950."},
+{q:"Headquarters of the Reserve Bank of India is in —",o:["New Delhi","Kolkata","Mumbai","Chennai"],a:2,x:"RBI HQ is in Mumbai, Maharashtra."},
+{q:"Article 21 of the Constitution protects —",o:["Right to Equality","Right to Life & Personal Liberty","Right to Freedom of Religion","Right to Property"],a:1,x:"Article 21 = protection of life and personal liberty."},
+{q:"Which is the largest state of India by area?",o:["Madhya Pradesh","Maharashtra","Uttar Pradesh","Rajasthan"],a:3,x:"Rajasthan is India's largest state by area."},
+{q:"Who was the first President of India?",o:["Dr. S. Radhakrishnan","Dr. Rajendra Prasad","Zakir Husain","V. V. Giri"],a:1,x:"Dr. Rajendra Prasad served 1950–1962."}]},
+maths:{label:"🔢 Maths",qs:[
+{q:"15% of 200 is —",o:["20","25","30","35"],a:2,x:"200 × 15/100 = 30."},
+{q:"If x + 7 = 19, then x = ?",o:["10","11","12","13"],a:2,x:"x = 19 − 7 = 12."},
+{q:"Average of 10, 20 and 30 is —",o:["15","20","25","60"],a:1,x:"(10+20+30)/3 = 60/3 = 20."},
+{q:"A train covers 240 km in 4 hours. Its speed is —",o:["50 km/h","55 km/h","60 km/h","80 km/h"],a:2,x:"Speed = distance/time = 240/4 = 60 km/h."},
+{q:"Simple interest on ₹1,000 at 10% per year for 2 years is —",o:["₹100","₹150","₹200","₹210"],a:2,x:"SI = P×R×T/100 = 1000×10×2/100 = ₹200."}]},
+reasoning:{label:"🧩 Reasoning",qs:[
+{q:"Next in series: 2, 6, 12, 20, 30, ?",o:["36","40","42","44"],a:2,x:"Differences grow by 2: +4,+6,+8,+10,+12 → 42."},
+{q:"Odd one out: Apple, Mango, Potato, Banana",o:["Apple","Mango","Potato","Banana"],a:2,x:"Potato is a vegetable; the rest are fruits."},
+{q:"If CAT is coded as DBU (each letter +1), DOG becomes —",o:["EPH","DPH","FQI","EQH"],a:0,x:"D→E, O→P, G→H = EPH."},
+{q:"Ravi walks 5 km north, then turns right and walks 3 km. He is now facing —",o:["North","South","East","West"],a:2,x:"Facing north, a right turn points him east."},
+{q:"Which number completes: 3, 9, 27, 81, ?",o:["108","162","243","324"],a:2,x:"Each term ×3: 81×3 = 243."}]},
+english:{label:"📚 English",qs:[
+{q:"Synonym of RAPID is —",o:["Slow","Fast","Weak","Late"],a:1,x:"Rapid means fast / quick."},
+{q:"Antonym of ANCIENT is —",o:["Old","Modern","Antique","Past"],a:1,x:"Ancient ↔ Modern."},
+{q:"Choose the correct sentence:",o:["She don't like tea.","She doesn't likes tea.","She doesn't like tea.","She not like tea."],a:2,x:"With doesn't, use the base verb: like."},
+{q:"Plural of 'child' is —",o:["Childs","Childes","Children","Childrens"],a:2,x:"Child → Children (irregular plural)."},
+{q:"Passive of 'Ram wrote a letter' is —",o:["A letter is wrote by Ram.","A letter was written by Ram.","A letter written by Ram.","Ram was written a letter."],a:1,x:"Past simple passive: was + past participle (written)."}]}
+};
+
+var TIPS=[
+{c:"#c6ff3d",en:["The 25-minute rule","Study in 25-min sprints, 5-min break. Four sprints = one solid session. Phone on Do Not Disturb — that's the whole hack."],hi:["25-मिनट नियम","25 मिनट पढ़ो, 5 मिनट ब्रेक। चार सेशन = एक मज़बूत पढ़ाई। फ़ोन DND पर — बस यही हैक है।"],hinglish:["25-minute rule","25 min padho, 5 min break. Chaar sprints = ek solid session. Phone DND pe — bas yahi hack hai."],mr:["25-मिनिट नियम","25 मिनिटे अभ्यास, 5 मिनिटे विश्रांती. चार सत्र = एक भक्कम अभ्यास. फोन DND वर — हाच हॅक आहे."]},
+{c:"#2ee6ff",en:["PYQs > new books","Previous-year questions repeat in pattern, not words. Solve 5 years of PYQs before buying any new book."],hi:["PYQ > नई किताबें","पिछले साल के सवाल पैटर्न में दोहराते हैं, शब्दों में नहीं। नई किताब से पहले 5 साल के PYQ हल करो।"],hinglish:["PYQs > nayi books","Pichhle saal ke questions pattern mein repeat hote hain, words mein nahi. Nayi book se pehle 5 saal ke PYQs solve karo."],mr:["PYQ > नवीन पुस्तके","मागील वर्षांचे प्रश्न पॅटर्नमध्ये पुन्हा येतात, शब्दांत नाही. नवीन पुस्तकापूर्वी 5 वर्षांचे PYQ सोडवा."]},
+{c:"#ff4ecd",en:["Revision is the syllabus","What you don't revise in 7 days, you forget. Sunday = only revision + one mock. No new topics."],hi:["रिवीजन ही सिलेबस है","जो 7 दिन में रिवाइज़ नहीं किया, वो भूल जाओगे। रविवार = सिर्फ़ रिवीजन + एक मॉक। कोई नया टॉपिक नहीं।"],hinglish:["Revision hi syllabus hai","Jo 7 din mein revise nahi kiya, wo bhool jaoge. Sunday = sirf revision + ek mock. Koi naya topic nahi."],mr:["रिव्हिजन हाच अभ्यासक्रम","जे 7 दिवसांत रिव्हाइज केले नाही, ते विसराल. रविवार = फक्त रिव्हिजन + एक मॉक. नवीन विषय नाही."]},
+{c:"#ffb52e",en:["Current affairs, daily 15","15 minutes of news daily beats 3 hours on Sunday. Note only: awards, schemes, appointments, sports."],hi:["करंट अफेयर्स, रोज़ 15 मिनट","रोज़ 15 मिनट न्यूज़, रविवार के 3 घंटे से बेहतर है। सिर्फ़ नोट करो: पुरस्कार, योजनाएँ, नियुक्तियाँ, खेल।"],hinglish:["Current affairs, roz 15 min","Roz 15 min news, Sunday ke 3 ghante se better hai. Sirf note karo: awards, schemes, appointments, sports."],mr:["करंट अफेअर्स, रोज 15 मि.","रोज 15 मिनिटे बातम्या, रविवारच्या 3 तासांपेक्षा चांगल्या. फक्त नोंद करा: पुरस्कार, योजना, नियुक्त्या, खेळ."]},
+{c:"#8b5cff",en:["Mock analysis > mock count","One mock + 1 hour analysis beats 3 mocks blindly. Write every mistake in a 'galti notebook'."],hi:["मॉक एनालिसिस > मॉक गिनती","एक मॉक + 1 घंटा एनालिसिस, बिना सोचे 3 मॉक से बेहतर है। हर गलती 'गलती नोटबुक' में लिखो।"],hinglish:["Mock analysis > mock count","Ek mock + 1 ghanta analysis, bina soche 3 mocks se better hai. Har galti 'galti notebook' mein likho."],mr:["मॉक विश्लेषण > मॉक संख्या","एक मॉक + 1 तास विश्लेषण, विचार न करता 3 मॉकपेक्षा चांगले. प्रत्येक चूक 'चूक वहीत' लिहा."]},
+{c:"#c6ff3d",en:["One book, three times","Toppers finish one standard book 3 times instead of 3 books once. Depth beats collection."],hi:["एक किताब, तीन बार","टॉपर एक स्टैंडर्ड किताब 3 बार खत्म करते हैं, 3 किताबें एक-एक बार नहीं। गहराई > कलेक्शन।"],hinglish:["Ek book, teen baar","Toppers ek standard book 3 baar finish karte hain, 3 books ek-ek baar nahi. Depth > collection."],mr:["एक पुस्तक, तीन वेळा","टॉपर एक प्रमाणित पुस्तक 3 वेळा संपवतात, 3 पुस्तके एकेकदा नाही. खोली > संग्रह."]},
+{c:"#2ee6ff",en:["Teach it to learn it","Explain today's topic to a friend (or your wall) in 2 minutes. Where you get stuck = what to re-study."],hi:["सिखाओ, सीख जाओगे","आज का टॉपिक दोस्त (या दीवार) को 2 मिनट में समझाओ। जहाँ अटको, वही फिर से पढ़ो।"],hinglish:["Sikhao, seekh jaoge","Aaj ka topic dost (ya deewaar) ko 2 minute mein samjhao. Jahan atko, wahi phir se padho."],mr:["शिकवा, शिका","आजचा विषय मित्राला (किंवा भिंतीला) 2 मिनिटांत समजावा. जिथे अडकाल, तेच पुन्हा अभ्यासा."]},
+{c:"#ff4ecd",en:["Form bharna bhi prep hai","Keep documents scanned & ready before the notification drops. Last-day server crash has ended many dreams."],hi:["फ़ॉर्म भरना भी तैयारी है","नोटिफिकेशन आने से पहले डॉक्यूमेंट स्कैन करके तैयार रखो। आखिरी दिन सर्वर क्रैश ने कई सपने तोड़े हैं।"],hinglish:["Form bharna bhi prep hai","Notification aane se pehle documents scan karke ready rakho. Last-day server crash ne kai sapne tode hain."],mr:["फॉर्म भरणेही तयारीच","नोटिफिकेशन येण्यापूर्वी कागदपत्रे स्कॅन करून तयार ठेवा. शेवटच्या दिवशी सर्व्हर क्रॅशने अनेक स्वप्ने मोडली आहेत."]}
+];
+
+var curCat="all",quizSub="gk",quizIdx=0,quizScore=0,quizAnswered=false,quizDone=false;
+function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(function(){el.classList.remove("show");},2600);}
+function todayKey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function curStreakCalc(){var set={};state.streak.forEach(function(s){set[s]=1;});var n=0,d=new Date();if(!set[todayKey(d)])d.setDate(d.getDate()-1);while(set[todayKey(d)]){n++;d.setDate(d.getDate()-1);}return n;}
+
+function applyLang(){
+  var L=t();document.documentElement.lang=state.lang==="mr"?"mr":(state.lang==="hi"?"hi":"en");
+  document.querySelectorAll("[data-i]").forEach(function(el){var k=el.getAttribute("data-i");if(L[k])el.textContent=L[k];});
+  document.querySelectorAll("#langs button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-lang")===state.lang);});
+  $("search").placeholder=L.searchPh;$("dlTitle").placeholder=L.dlTitlePh;
+  renderChips();renderExams();renderDlForm();renderDeadlines();renderStreak();renderQuizSubs();renderQuiz();renderTips();renderStats();
+}
+function renderStats(){
+  $("stFollow").textContent=state.follows.length;
+  $("stStreak").textContent=curStreakCalc()+" 🔥";
+  var best=0;for(var k in state.quizBest)best=Math.max(best,state.quizBest[k]);
+  $("stQuiz").textContent=best?best+"/5":"—";
+}
+function renderChips(){
+  var L=t(),cats=["all","upsc","ssc","railway","banking","state","teaching","following"];
+  $("chips").innerHTML=cats.map(function(c){
+    var label=c==="all"?L.all:(c==="following"?L.followedOnly:L.cat[c]);
+    return '<button data-cat="'+c+'" class="'+(curCat===c?"on":"")+'">'+esc(label)+'</button>';
+  }).join("");
+  document.querySelectorAll("#chips button").forEach(function(b){b.onclick=function(){curCat=b.getAttribute("data-cat");renderChips();renderExams();};});
+}
+function renderExams(){
+  var L=t(),q=($("search").value||"").trim().toLowerCase();
+  var list=EXAMS.filter(function(e){
+    if(curCat==="following"&&state.follows.indexOf(e.id)<0)return false;
+    if(curCat!=="all"&&curCat!=="following"&&e.cat!==curCat)return false;
+    if(q&&(e.name+" "+e.full+" "+e.body+" "+L.cat[e.cat]).toLowerCase().indexOf(q)<0)return false;
+    return true;
+  });
+  $("examEmpty").hidden=list.length>0;$("examEmpty").textContent=L.noExam;
+  $("examGrid").innerHTML=list.map(function(e){
+    var fol=state.follows.indexOf(e.id)>=0;
+    return '<article class="card" style="--ac:'+e.ac+'"><div class="cat">'+esc(L.cat[e.cat])+'</div><h3>'+esc(e.name)+'</h3><div class="body">'+esc(e.full)+' · '+esc(e.body)+'</div><p>'+esc(e.desc)+'</p>'
+    +'<div class="meta"><span>🎓 '+esc(L.elig)+': '+esc(e.elig)+'</span><span>🪜 '+esc(e.stages)+'</span></div>'
+    +'<div class="nodate">'+esc(L.noDate)+'</div>'
+    +'<div class="row"><button class="btn btn-ghost follow '+(fol?"on":"")+'" data-follow="'+e.id+'">'+esc(fol?L.following:L.follow)+'</button>'
+    +'<a class="btn btn-lime" href="'+e.url+'" target="_blank" rel="noopener noreferrer">'+esc(L.official)+'</a>'
+    +'<button class="btn btn-ghost" data-setdl="'+e.id+'">'+esc(L.setDl)+'</button></div></article>';
+  }).join("");
+  document.querySelectorAll("[data-follow]").forEach(function(b){b.onclick=function(){
+    var id=b.getAttribute("data-follow"),i=state.follows.indexOf(id);
+    if(i>=0)state.follows.splice(i,1);else state.follows.push(id);
+    save();renderExams();renderStats();
+  };});
+  document.querySelectorAll("[data-setdl]").forEach(function(b){b.onclick=function(){
+    $("dlExam").value=b.getAttribute("data-setdl");
+    document.getElementById("deadlines").scrollIntoView({behavior:"smooth"});
+    setTimeout(function(){$("dlDate").focus();},500);
+  };});
+}
+function renderDlForm(){
+  var L=t(),prev=$("dlExam").value;
+  $("dlExam").innerHTML=EXAMS.map(function(e){return '<option value="'+e.id+'">'+esc(e.name)+'</option>';}).join("")+'<option value="custom">'+esc(L.custom)+'</option>';
+  if(prev)$("dlExam").value=prev;
+}
+function examName(id){for(var i=0;i<EXAMS.length;i++)if(EXAMS[i].id===id)return EXAMS[i].name;return t().custom;}
+function renderDeadlines(){
+  var L=t(),box=$("dlList");
+  if(!state.deadlines.length){box.innerHTML='<div class="empty">'+esc(L.dlEmpty)+'</div>';return;}
+  var sorted=state.deadlines.slice().sort(function(a,b){return a.at-b.at;});
+  box.innerHTML=sorted.map(function(d){
+    var when=new Date(d.at).toLocaleString(state.lang==="en"?"en-IN":"hi-IN",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"});
+    return '<div class="dl"><div class="info"><h4>'+esc(d.title||examName(d.exam))+'</h4><div class="when">'+esc(examName(d.exam))+' · '+esc(when)+'</div></div>'
+    +'<div class="count" data-count="'+d.at+'"></div>'
+    +'<button class="iconbtn" data-del="'+d.id+'">✕ '+esc(L.del)+'</button></div>';
+  }).join("");
+  document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){
+    state.deadlines=state.deadlines.filter(function(d){return String(d.id)!==b.getAttribute("data-del");});
+    save();renderDeadlines();
+  };});
+  tickCounts();
+}
+function tickCounts(){
+  var L=t(),now=Date.now();
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    var diff=+el.getAttribute("data-count")-now;
+    if(diff<=0){el.classList.add("past");el.innerHTML='<div><b>⏰</b><span>'+esc(L.passed)+'</span></div>';return;}
+    el.classList.remove("past");
+    var s=Math.floor(diff/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;
+    el.innerHTML=[[d,L.days],[h,L.hrs],[m,L.min],[ss,L.sec]].map(function(p){return '<div><b>'+p[0]+'</b><span>'+esc(p[1])+'</span></div>';}).join("");
+  });
+}
+setInterval(tickCounts,1000);
+
+function renderStreak(){
+  var L=t(),done=state.streak.indexOf(todayKey())>=0,cur=curStreakCalc();
+  $("curStreak").textContent=cur;$("totalDays").textContent=state.streak.length;
+  $("streakMsg").textContent=done?L.streakDone:(cur>0?L.streakOn:L.streak0);
+  var btn=$("checkin");btn.textContent=done?L.checked:L.checkin;btn.disabled=done;btn.style.opacity=done?.65:1;
+  var names=["S","M","T","W","T","F","S"],html="",now=new Date(),monday=new Date(now);
+  monday.setDate(now.getDate()-((now.getDay()+6)%7));
+  for(var i=0;i<7;i++){var d=new Date(monday);d.setDate(monday.getDate()+i);
+    var isDone=state.streak.indexOf(todayKey(d))>=0,isToday=todayKey(d)===todayKey();
+    html+='<div class="day '+(isDone?"done":"")+(isToday?" today":"")+'"><span>'+names[d.getDay()]+'</span><i>'+(isDone?"🔥":d.getDate())+'</i></div>';
+  }
+  $("week").innerHTML=html;renderStats();
+}
+$("checkin").onclick=function(){
+  if(state.streak.indexOf(todayKey())<0){state.streak.push(todayKey());save();}
+  renderStreak();toast("🔥 "+t().streakDone);
+};
+
+function renderQuizSubs(){
+  var L=t();
+  $("quizSubs").innerHTML=Object.keys(QUIZ).map(function(k){
+    var best=state.quizBest[k];
+    return '<button data-sub="'+k+'" class="'+(quizSub===k?"on":"")+'">'+esc(QUIZ[k].label)+(best?' · '+esc(L.best)+' '+best+'/5':'')+'</button>';
+  }).join("");
+  document.querySelectorAll("#quizSubs button").forEach(function(b){b.onclick=function(){
+    quizSub=b.getAttribute("data-sub");quizIdx=0;quizScore=0;quizAnswered=false;quizDone=false;
+    renderQuizSubs();renderQuiz();
+  };});
+}
+function renderQuiz(){
+  var L=t(),box=$("quizBox"),qs=QUIZ[quizSub].qs;
+  if(quizDone){
+    var msg=L.quizDoneMsg[Math.min(quizScore,4)];
+    box.innerHTML='<div style="text-align:center;padding:14px 0"><div class="score-big">'+quizScore+' / 5</div><p style="font-weight:800;font-size:18px">'+esc(L.score)+': '+quizScore+'/5</p><p style="color:var(--mut);line-height:1.6">'+esc(msg)+'</p><button class="btn btn-pink" id="again">'+esc(L.again)+'</button></div>';
+    $("again").onclick=function(){quizIdx=0;quizScore=0;quizAnswered=false;quizDone=false;renderQuiz();};
+    return;
+  }
+  var q=qs[quizIdx];
+  box.innerHTML='<div style="display:flex;justify-content:space-between;font-weight:900;color:var(--mut)"><span>'+esc(L.qOf)+' '+(quizIdx+1)+' '+esc(L.of)+' 5</span><span>⭐ '+quizScore+'</span></div>'
+  +'<div class="qprog"><i style="width:'+(quizIdx/5*100)+'%"></i></div>'
+  +'<p class="qtext">'+esc(q.q)+'</p><div class="opts" id="opts">'
+  +q.o.map(function(o,i){return '<button data-opt="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>';}).join("")
+  +'</div><div id="qfb"></div>';
+  document.querySelectorAll("#opts button").forEach(function(b){b.onclick=function(){
+    if(quizAnswered)return;quizAnswered=true;
+    var pick=+b.getAttribute("data-opt"),right=pick===q.a;
+    if(right)quizScore++;
+    document.querySelectorAll("#opts button").forEach(function(x,i){
+      if(i===q.a)x.classList.add("right");else if(i===pick)x.classList.add("wrong");
+      x.disabled=true;
+    });
+    $("qfb").innerHTML='<div class="explain"><b>'+esc(right?L.correct:L.wrongT)+'</b> '+esc(q.x)+'</div>'
+    +'<div style="margin-top:14px"><button class="btn btn-lime" id="qnext">'+esc(quizIdx===4?L.finish:L.next)+'</button></div>';
+    $("qnext").onclick=function(){
+      if(quizIdx===4){quizDone=true;
+        if(!state.quizBest[quizSub]||quizScore>state.quizBest[quizSub])state.quizBest[quizSub]=quizScore;
+        save();renderQuizSubs();renderStats();
+      }else{quizIdx++;quizAnswered=false;}
+      renderQuiz();
+    };
+  };});
+}
+function renderTips(){
+  var L=t();
+  $("reels").innerHTML=TIPS.map(function(tip,i){
+    var c=tip[state.lang]||tip.en,liked=state.likes.indexOf(i)>=0;
+    return '<article class="reel" style="background:'+tip.c+'"><span class="sec">▶ '+esc(L.sec60)+'</span><h3>'+esc(c[0])+'</h3><p>'+esc(c[1])+'</p>'
+    +'<div class="foot"><span class="num">'+(i+1)+' / '+TIPS.length+'</span><button class="like '+(liked?"on":"")+'" data-like="'+i+'">'+esc(liked?L.liked:L.like)+'</button></div></article>';
+  }).join("");
+  document.querySelectorAll("[data-like]").forEach(function(b){b.onclick=function(){
+    var i=+b.getAttribute("data-like"),j=state.likes.indexOf(i);
+    if(j>=0)state.likes.splice(j,1);else state.likes.push(i);
+    save();renderTips();
+  };});
+}
+
+$("search").addEventListener("input",renderExams);
+document.querySelectorAll("#langs button").forEach(function(b){b.onclick=function(){
+  state.lang=b.getAttribute("data-lang");save();applyLang();
+};});
+$("dlForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var val=$("dlDate").value;if(!val)return;
+  var at=new Date(val).getTime();
+  if(isNaN(at)||at<=Date.now()){toast(t().dlPast);return;}
+  var title=$("dlTitle").value.replace(/<[^>]*>/g,"").trim().slice(0,80);
+  state.deadlines.push({id:Date.now(),exam:$("dlExam").value,title:title,at:at});
+  save();$("dlTitle").value="";$("dlDate").value="";
+  renderDeadlines();toast(t().dlAdded);
+});
+applyLang();
+</script>
+</body>
+</html>
